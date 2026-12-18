@@ -9,20 +9,35 @@ Returns one line per call from any file descriptor (files, pipes, `stdin`), incl
 
 ## Usage
 
+Save this example as `main.c`. It reads standard input and frees every returned line:
+
 ```c
 #include "get_next_line.h"
+#include <stdio.h>
 
-char *line;
-while ((line = get_next_line(fd)) != NULL)
+int main(void)
 {
-	printf("%s", line);
-	free(line);
+    char *line;
+
+    line = get_next_line(STDIN_FILENO);
+    while (line != NULL)
+    {
+        printf("%s", line);
+        free(line);
+        line = get_next_line(STDIN_FILENO);
+    }
+    return (0);
 }
 ```
 
 ```sh
-cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 main.c get_next_line.c get_next_line_utils.c
+cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 main.c get_next_line.c get_next_line_utils.c -o read_lines
+printf 'first\nsecond\n' | ./read_lines
 ```
+
+The caller owns each returned line and must free it. This version uses one static
+stash: finish reading one descriptor before switching to another; interleaved
+reads from different descriptors are not supported.
 
 `BUFFER_SIZE` defaults to 42 and works from 1 to very large values. The function returns `NULL` at end of file or on a read or allocation error.
 
