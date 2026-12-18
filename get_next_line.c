@@ -108,6 +108,11 @@ char	*get_next_line(int fd)
 	if (!read_buffer)
 		return (NULL);
 	line = retreive_line(read_buffer);
+	if (!line)
+	{
+		read_buffer = free_all(NULL, read_buffer);
+		return (NULL);
+	}
 	read_buffer = shift_buffer(read_buffer);
 	return (line);
 }
