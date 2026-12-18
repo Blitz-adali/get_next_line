@@ -53,4 +53,4 @@ get_next_line(fd)
 
 ## AI usage
 
-AI helped review logic, memory management and the structure of this README. All code was implemented manually.
+The original code was implemented manually. AI assisted subsequent memory-management fixes, regression tests and documentation; changes were validated with the regression checks.

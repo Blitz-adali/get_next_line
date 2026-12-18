@@ -75,7 +75,7 @@ static char	*fill_buffer(int fd, char *read_buffer)
 
 	heap_content = (char *)malloc(sizeof(char) * (BUFFER_SIZE + 1));
 	if (!heap_content)
-		return (NULL);
+		return (free_all(NULL, read_buffer));
 	scaned_bytes = 1;
 	while (!(ft_strchr(read_buffer, '\n')) && scaned_bytes != 0)
 	{
